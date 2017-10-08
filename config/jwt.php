@@ -21,7 +21,7 @@ return [
     |
     */
 
-    'secret' => env('JWT_SECRET'),
+    'secret' => env('JWT_SECRET', '8rsUhLMowtS7QC9ZygBNB6FxVgp0jx03'),
 
     /*
     |--------------------------------------------------------------------------
