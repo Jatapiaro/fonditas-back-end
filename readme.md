@@ -5,7 +5,6 @@
 ```
 
 # Installation process
-
 ```
 # 1. Clone the repo
 $: git clone https://bitbucket.org/fonditas/fonditas-back-end
@@ -25,3 +24,9 @@ $: php artisan migrate
 # 8. Make the migrations
 $: php artisan db:seed
 ```
+
+# Development process highlights
+- Never never ever develop on `master`, always create a new branch.
+- Don't forget to check out your working branch.
+- All code must be written in English.
+- All models must be written in English.
