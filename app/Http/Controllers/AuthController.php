@@ -39,12 +39,15 @@ class AuthController extends Controller{
       $name = request()->input('user.name');
       $last_name = request()->input('user.last_name');
       $password = request()->input('user.password');
+      $image = (request()->has('user.photoBase64'))? request()->input('user.photoBase64') : null;
+
 
       $user = User::create([
         'name' => $name,
         'last_name' => $last_name,
         'email' => $email,
-        'password' => bcrypt($password)
+        'password' => bcrypt($password),
+        'photo_url' => $image
       ]);
 
       $token = JWTAuth::fromUser($user);
