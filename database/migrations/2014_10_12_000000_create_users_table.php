@@ -19,9 +19,11 @@ class CreateUsersTable extends Migration
             $table->string('last_name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->string('latitude')->nullable();
-            $table->string('longitude')->nullable();
+            $table->double('latitude')->nullable();
+            $table->double('longitude')->nullable();
             $table->string('photo_url')->nullable();
+            $table->string('confirmation_code')->nullable();
+            $table->string('reset_password_code')->nullable();
             $table->boolean('confirmed')->default(false);
             $table->rememberToken();
             $table->timestamps();
