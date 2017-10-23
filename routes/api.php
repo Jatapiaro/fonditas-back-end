@@ -13,12 +13,25 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::post('/register', 'AuthController@register');
+Route::post('/register', 'AuthController@store');
 
 Route::post('/authenticate', 'AuthController@authenticate');
 
 Route::post('/checkAvailability', 'AuthController@checkAvailability');
 
-Route::get('/user', function (Request $request) {
-    return ['name' => 'Jacobo'];
-})->middleware('jwt.auth');
+Route::group(['middleware' => ['jwt.auth']], function(){
+
+    Route::get('/user', function (Request $request) {
+        return ['name' => 'Jacobo'];
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas de fonditas
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/restaurants', 'RestaurantController@index')->name('restaurants.index');
+    Route::post('/restaurants', 'RestaurantController@store')->name('restaurants.store');
+
+
+});
