@@ -15,12 +15,12 @@ class AuthController extends Controller{
 
     $credentials = request()->only('email','password');
 
-    try{
+    try {
       $token = JWTAuth::attempt($credentials);
       if ( !$token ) {
         return response()->json(['error' => 'invalid credentials'], 401);
       }
-    }catch(JWTException $e){
+    } catch(JWTException $e) {
       return response()->json(['error' => 'something went wrong'], 500);
     }
 
@@ -28,12 +28,12 @@ class AuthController extends Controller{
 
   }
 
-  public function register(){
+  public function store(){
 
     $data = [];
     $code = Response::HTTP_CREATED;
 
-    try{
+    try {
 
       $email = request()->input('user.email');
       $name = request()->input('user.name');
@@ -53,7 +53,7 @@ class AuthController extends Controller{
       $token = JWTAuth::fromUser($user);
       $data['token'] = $token;
 
-    }catch(\Illuminate\Database\QueryException $e){
+    } catch(\Illuminate\Database\QueryException $e){
 
       return response()->json(['error' => 'the email is already registered'], 422);
 
