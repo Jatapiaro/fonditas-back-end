@@ -64,8 +64,10 @@ class RestaurantController extends Controller
 
         } else {
 
-            $data['restaurants'] = Restaurant::all();
-            return response()->json($data);
+            $data['restaurants'] = Restaurant::with(['products' => function ($query) {
+                $query->where( 'active', 1 )->orderBy( 'category', 'asc' );
+            }])->get();
+            return response()->json( $data );
 
         }
     }
