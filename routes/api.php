@@ -33,5 +33,13 @@ Route::group(['middleware' => ['jwt.auth']], function(){
     Route::get('/restaurants', 'RestaurantController@index')->name('restaurants.index');
     Route::post('/restaurants', 'RestaurantController@store')->name('restaurants.store');
 
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas de productos de fonditas
+    |--------------------------------------------------------------------------
+    */
+    //Route::get('/products', 'ProductController@index')->name('products.index');
+    Route::post('/products', 'ProductController@store')->name('products.store');
+
 
 });

@@ -23,4 +23,12 @@ class Restaurant extends Model
         return $this->belongsTo('App\User');
     }
 
+    /**
+     * Get the products for the restaurant.
+     */
+    public function products()
+    {
+        return $this->hasMany('App\Models\Product');
+    }
+
 }
