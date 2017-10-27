@@ -15,6 +15,12 @@ class Product extends Model
     protected $fillable = [
     ];
 
+    protected $appends = array('quantity');
+
+    public function getQuantityAttribute() {
+        return 0;
+    }
+
     /**
      * Get the restaurant that owns the product.
      */
