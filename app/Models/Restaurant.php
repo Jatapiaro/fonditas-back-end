@@ -15,6 +15,18 @@ class Restaurant extends Model
     protected $fillable = [
     ];
 
+    protected $appends = array('dayMenu');
+
+    public function getDayMenuAttribute() {
+        return array(
+            "starters" => array(),
+            "midDish" => array(),
+            "mainDish" => array(),
+            "desserts" => array(),
+            "drinks" => array(),
+        );
+    }
+
     /**
      * Get the user that owns the restaurant.
      */
