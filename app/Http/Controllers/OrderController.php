@@ -43,6 +43,7 @@ class OrderController extends Controller
               $order = new Order();
               $order->total = request()->input('order.total');
               $order->paypal_id = request()->input('order.paypalId');
+              $order->hour_of_arrive = request()->input('order.hourOfArrive');
               $order->restaurant_id = $restaurant->id;
               $order->user_id = $user->id;
               $order->save();
