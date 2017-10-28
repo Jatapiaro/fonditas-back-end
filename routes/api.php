@@ -19,7 +19,7 @@ Route::post('/authenticate', 'AuthController@authenticate');
 
 Route::post('/checkAvailability', 'AuthController@checkAvailability');
 
-Route::group(['middleware' => ['jwt.auth']], function(){
+Route::group(['middleware' => ['jwt.refresh']], function(){
 
     Route::get('/user', function (Request $request) {
         return ['name' => 'Jacobo'];
@@ -41,5 +41,11 @@ Route::group(['middleware' => ['jwt.auth']], function(){
     //Route::get('/products', 'ProductController@index')->name('products.index');
     Route::post('/products', 'ProductController@store')->name('products.store');
 
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas de ordenes de fonditas
+    |--------------------------------------------------------------------------
+    */
+    Route::post('/order', 'OrderController@store')->name('orders.store');
 
 });

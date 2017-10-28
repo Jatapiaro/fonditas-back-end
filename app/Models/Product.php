@@ -29,4 +29,12 @@ class Product extends Model
         return $this->belongsTo('App\Models\Restaurant');
     }
 
+    /**
+     * The order products that belongs to this record.
+     */
+    public function users()
+    {
+        return $this->hasMany('App\Models\OrderProduct');
+    }
+
 }
