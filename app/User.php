@@ -42,4 +42,12 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\Restaurant');
     }
 
+    /**
+     * Get the products for the restaurant.
+     */
+    public function orders()
+    {
+        return $this->hasMany('App\Models\Order');
+    }
+
 }

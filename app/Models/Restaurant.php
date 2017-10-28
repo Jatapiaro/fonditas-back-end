@@ -43,4 +43,12 @@ class Restaurant extends Model
         return $this->hasMany('App\Models\Product');
     }
 
+    /**
+     * Get the products for the restaurant.
+     */
+    public function orders()
+    {
+        return $this->hasMany('App\Models\Order');
+    }
+
 }
