@@ -24,7 +24,6 @@ Route::group(['middleware' => ['jwt.refresh']], function(){
     Route::get('/user', function (Request $request) {
         return ['name' => 'Jacobo'];
     });
-
     /*
     |--------------------------------------------------------------------------
     | Rutas de fonditas
