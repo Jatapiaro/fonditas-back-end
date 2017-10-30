@@ -16,10 +16,14 @@ class Order extends Model
     protected $fillable = [
     ];
 
-    protected $appends = array('products');
+    protected $appends = array('products', 'past');
 
     public function getProductsAttribute(){
         return $this->orderProducts()->get();
+    }
+
+    public function getPastAttribute(){
+        return false;
     }
 
     /**

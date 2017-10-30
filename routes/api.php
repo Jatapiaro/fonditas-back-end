@@ -47,4 +47,10 @@ Route::group(['middleware' => ['jwt.refresh']], function(){
     */
     Route::post('/order', 'OrderController@store')->name('orders.store');
 
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas de ordenes de usuario
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/my-orders', 'UserController@myOrders')->name('user.orders');
 });
