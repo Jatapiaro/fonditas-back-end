@@ -66,7 +66,7 @@ class RestaurantController extends Controller
 
             $data['restaurants'] = Restaurant::with(['products' => function ($query) {
                 $query->where( 'active', 1 )->orderBy( 'category', 'asc' );
-            }])->get();
+            }])->with('user')->get();
             return response()->json( $data );
 
         }
