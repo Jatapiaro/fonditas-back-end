@@ -15,6 +15,8 @@ use Illuminate\Http\Request;
 
 Route::post('/register', 'AuthController@store');
 
+Route::post('/register-with-restaurant', 'AuthController@storeWithRestaurant');
+
 Route::post('/authenticate', 'AuthController@authenticate');
 
 Route::post('/checkAvailability', 'AuthController@checkAvailability');
