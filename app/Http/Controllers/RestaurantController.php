@@ -35,6 +35,7 @@ class RestaurantController extends Controller
               $restaurant->user_id = $user->id;
               $restaurant->name = request()->input('restaurant.name');
               $restaurant->description = request()->input('restaurant.description');
+              $restaurant->address = request()->input('restaurant.address');
               $restaurant->latitude = request()->input('restaurant.latitude');
               $restaurant->longitude = request()->input('restaurant.longitude');
               $restaurant->photo_url = request()->input('restaurant.photo_url');

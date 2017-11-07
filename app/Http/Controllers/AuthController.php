@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use JWTAuth;
 use App\User;
+use App\Models\Restaurant;
 use Illuminate\Http\Response;
 use App\Libraries\ErrorResponse;
 
@@ -52,6 +53,52 @@ class AuthController extends Controller{
 
       $token = JWTAuth::fromUser($user);
       $data['token'] = $token;
+
+    } catch(\Illuminate\Database\QueryException $e){
+
+      return response()->json(['error' => 'the email is already registered'], 422);
+
+    }
+
+    return response()->json($data, $code);
+
+  }
+
+  public function storeWithRestaurant(){
+
+    $data = [];
+    $code = Response::HTTP_CREATED;
+
+    try {
+
+      $email = request()->input('user.email');
+      $name = request()->input('user.name');
+      $last_name = request()->input('user.last_name');
+      $password = request()->input('user.password');
+      $image = (request()->has('user.photoBase64'))? request()->input('user.photoBase64') : null;
+
+
+      $user = User::create([
+        'name' => $name,
+        'last_name' => $last_name,
+        'email' => $email,
+        'password' => bcrypt($password),
+        'photo_url' => $image
+      ]);
+
+      $token = JWTAuth::fromUser($user);
+      $data['token'] = $token;
+
+      $restaurant = new Restaurant();
+      $restaurant->user_id = $user->id;
+      $restaurant->name = request()->input('restaurant.name');
+      $restaurant->description = request()->input('restaurant.description');
+      $restaurant->address = request()->input('restaurant.address');
+      $restaurant->latitude = request()->input('restaurant.latitude');
+      $restaurant->longitude = request()->input('restaurant.longitude');
+      $restaurant->photo_url = request()->input('restaurant.photo_url');
+      $restaurant->save();
+      $data['restaurant'] = $restaurant;
 
     } catch(\Illuminate\Database\QueryException $e){
 
