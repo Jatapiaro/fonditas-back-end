@@ -58,5 +58,41 @@ class ProductController extends Controller
         return response()->json($data, $code);
     }
 
+    /**
+     * Update the status of a product.
+     * @return Response
+     */
+    public function activeProducts() {
+        $data = [];
+        $token = JWTAuth::getToken();
+        if ( !$token ) {
+            return response()->json(['error' => 'invalid credentials'], 401);
+        } else {
+
+            $user = JWTAuth::toUser( $token );
+            $restaurant = $user->restaurant;
+            if ( is_null( $restaurant ) ){
+              return response()->json(['error' => 'invalid operation'], 406);
+            }
+
+            $products = request()->input('products');
+
+            $productsResponse = array();
+
+            foreach ($products as $p ) {
+                $product = Product::find($p);
+                if ( !is_null( $product ) ) {
+                    if ( $product->restaurant_id == $restaurant->id ) {
+                        $product->active = true;
+                        $product->save();
+                        array_push($productsResponse, $product);
+                    }
+                }
+            }
+
+            $data['products'] = $productsResponse;
+            return response()->json( $data, 200 );
+        }
+    }
 
 }
