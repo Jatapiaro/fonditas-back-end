@@ -41,6 +41,7 @@ Route::group(['middleware' => ['jwt.refresh']], function(){
     */
     //Route::get('/products', 'ProductController@index')->name('products.index');
     Route::post('/products', 'ProductController@store')->name('products.store');
+    Route::put('/products', 'ProductController@update')->name('products.update');
     Route::put('/products-active', 'ProductController@activeProducts')->name('products.active');
 
     /*
