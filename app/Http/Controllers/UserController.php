@@ -27,4 +27,23 @@ class UserController extends Controller{
         }
     }
 
+    public function myRestaurant() {
+
+        $token = JWTAuth::getToken();
+
+        if ( !$token ) {
+            return response()->json(['error' => 'invalid credentials'], 401);
+        } else {
+
+            $user = JWTAuth::toUser( $token );
+            $restaurant = $user->restaurant;
+            if ( is_null( $restaurant ) ){
+              return response()->json(['error' => 'invalid operation'], 406);
+            }
+            $data['restaurant'] = $user->restaurant;
+            return response()->json( $data );
+
+        }
+    }
+
 }

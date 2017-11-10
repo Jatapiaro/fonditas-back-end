@@ -55,4 +55,5 @@ Route::group(['middleware' => ['jwt.refresh']], function(){
     |--------------------------------------------------------------------------
     */
     Route::get('/my-orders', 'UserController@myOrders')->name('user.orders');
+    Route::get('/my-restaurant', 'UserController@myRestaurant')->name('user.restaurant');
 });
