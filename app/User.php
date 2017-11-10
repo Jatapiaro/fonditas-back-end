@@ -39,7 +39,7 @@ class User extends Authenticatable
      */
     public function restaurant()
     {
-        return $this->hasOne('App\Models\Restaurant');
+        return $this->hasOne('App\Models\Restaurant')->with('products');
     }
 
     /**

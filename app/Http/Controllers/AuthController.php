@@ -15,6 +15,8 @@ class AuthController extends Controller{
   public function authenticate(){
 
     $credentials = request()->only('email','password');
+    $code = Response::HTTP_OK;
+    $data = [];
 
     try {
       $token = JWTAuth::attempt($credentials);
@@ -25,7 +27,14 @@ class AuthController extends Controller{
       return response()->json(['error' => 'something went wrong'], 500);
     }
 
-    return response()->json(['token' => $token], 200);
+    $data['token'] = $token;
+    $user = JWTAuth::toUser( $token );
+    if ( !is_null( $user->restaurant ) ){
+        $data['owner'] = true;
+    } else {
+        $data['owner'] = false;
+    }
+    return response()->json($data, $code);
 
   }
 
