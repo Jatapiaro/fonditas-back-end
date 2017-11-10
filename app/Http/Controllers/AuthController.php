@@ -102,7 +102,9 @@ class AuthController extends Controller{
 
     } catch(\Illuminate\Database\QueryException $e){
 
-      return response()->json(['error' => 'the email is already registered'], 422);
+        $code = Response::HTTP_UNPROCESSABLE_ENTITY;
+        $data = [];
+        $data['error'] = ErrorResponse::create($code, $e->getMessage());
 
     }
 
