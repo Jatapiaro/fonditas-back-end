@@ -15,6 +15,10 @@ class Restaurant extends Model
     protected $fillable = [
     ];
 
+    protected $casts = [
+        'open' => 'boolean',
+    ];
+
     protected $appends = array('dayMenu');
 
     public function getDayMenuAttribute() {
