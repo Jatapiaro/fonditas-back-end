@@ -15,6 +15,11 @@ class Product extends Model
     protected $fillable = [
     ];
 
+    protected $casts = [
+        'active' => 'boolean',
+        'sold_out' => 'boolean',
+    ];
+
     protected $appends = array('quantity');
 
     public function getQuantityAttribute() {

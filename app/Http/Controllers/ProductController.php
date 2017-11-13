@@ -133,7 +133,7 @@ class ProductController extends Controller
 
             $productsResponse = array();
 
-            foreach ($products as $p ) {
+            foreach ( $products as $p ) {
                 $product = Product::find($p);
                 if ( !is_null( $product ) ) {
                     if ( $product->restaurant_id == $restaurant->id ) {
