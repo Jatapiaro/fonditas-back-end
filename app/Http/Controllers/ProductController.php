@@ -167,7 +167,7 @@ class ProductController extends Controller
             }
 
             $data['products'] = $productsResponse;
-            $data['allProd'] = $productsOutResponse;
+            $data['soldOuts'] = $productsOutResponse;
             return response()->json( $data, 200 );
         }
     }
