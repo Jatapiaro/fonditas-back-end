@@ -59,7 +59,7 @@ class UserController extends Controller{
             }
             $restaurant->open = !$restaurant->open;
             $restaurant->save();
-            if ( $restaurant->open ) {
+            if ( !$restaurant->open ) {
                 foreach ($restaurant->products as $product) {
                     $product->active = 0;
                     $product->sold_out = 0;
