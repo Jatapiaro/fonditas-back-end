@@ -152,7 +152,7 @@ class ProductController extends Controller
                 }
             }
 
-            $productsResposeOut = array();
+            /*$productsResposeOut = array();
             foreach ( $soldOuts as $p ) {
                 $product = Product::find($p);
                 if ( !is_null( $product ) ) {
@@ -164,7 +164,7 @@ class ProductController extends Controller
                         }
                     }
                 }
-            }
+            }*/
 
             $data['products'] = $productsResponse;
             $data['soldOuts'] = $productsResponseOut;
