@@ -152,8 +152,8 @@ class ProductController extends Controller
                 }
             }
 
-            /*$productsResposeOut = array();
-            foreach ( $soldOuts as $p ) {
+            $productsResposeOut = array();
+            /*foreach ( $soldOuts as $p ) {
                 $product = Product::find($p);
                 if ( !is_null( $product ) ) {
                     if ( $product->restaurant_id == $restaurant->id ) {
