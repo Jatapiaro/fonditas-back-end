@@ -130,11 +130,11 @@ class ProductController extends Controller
             }
 
             $activeProducts = $restaurant->products;
-            /*foreach ( $activeProducts as $p ) {
-                $product->active = false;
-                $product->sold_out = false;
-                $product->save();
-            }*/
+            foreach ( $activeProducts as $p ) {
+                $p->active = false;
+                $p->sold_out = false;
+                $p->save();
+            }
 
             $products = request()->input('products');
 
