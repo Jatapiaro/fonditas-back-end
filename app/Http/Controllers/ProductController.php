@@ -118,58 +118,66 @@ class ProductController extends Controller
      */
     public function activeProducts() {
         $data = [];
-        $token = JWTAuth::getToken();
-        if ( !$token ) {
-            return response()->json(['error' => 'invalid credentials'], 401);
-        } else {
+        $code = 200;
+        try {
+            $token = JWTAuth::getToken();
+            if ( !$token ) {
+                return response()->json(['error' => 'invalid credentials'], 401);
+            } else {
 
-            $user = JWTAuth::toUser( $token );
-            $restaurant = $user->restaurant;
-            if ( is_null( $restaurant ) ){
-              return response()->json(['error' => 'invalid operation'], 406);
-            }
-
-            $activeProducts = $restaurant->products;
-            foreach ( $activeProducts as $p ) {
-                $p->active = false;
-                $p->sold_out = false;
-                $p->save();
-            }
-
-            $products = request()->input('products');
-            //$soldOuts = request()->input('soldOuts');
-
-            $productsResponse = array();
-
-            foreach ( $products as $p ) {
-                $product = Product::find($p);
-                if ( !is_null( $product ) ) {
-                    if ( $product->restaurant_id == $restaurant->id ) {
-                        $product->active = true;
-                        $product->save();
-                        array_push($productsResponse, $product);
-                    }
+                $user = JWTAuth::toUser( $token );
+                $restaurant = $user->restaurant;
+                if ( is_null( $restaurant ) ){
+                  return response()->json(['error' => 'invalid operation'], 406);
                 }
-            }
 
-            $productsResposeOut = array();
-            /*foreach ( $soldOuts as $p ) {
-                $product = Product::find($p);
-                if ( !is_null( $product ) ) {
-                    if ( $product->restaurant_id == $restaurant->id ) {
-                        if ( $product->active ) {
-                            $product->sold_out = true;
+                $activeProducts = $restaurant->products;
+                foreach ( $activeProducts as $p ) {
+                    $p->active = false;
+                    $p->sold_out = false;
+                    $p->save();
+                }
+
+                $products = request()->input('products');
+                //$soldOuts = request()->input('soldOuts');
+
+                $productsResponse = array();
+
+                foreach ( $products as $p ) {
+                    $product = Product::find($p);
+                    if ( !is_null( $product ) ) {
+                        if ( $product->restaurant_id == $restaurant->id ) {
+                            $product->active = true;
                             $product->save();
-                            array_push($productsResponseOut, $product);
+                            array_push($productsResponse, $product);
                         }
                     }
                 }
-            }*/
 
-            $data['products'] = $productsResponse;
-            $data['soldOuts'] = $productsResponseOut;
-            return response()->json( $data, 200 );
+                $productsResposeOut = array();
+                /*foreach ( $soldOuts as $p ) {
+                    $product = Product::find($p);
+                    if ( !is_null( $product ) ) {
+                        if ( $product->restaurant_id == $restaurant->id ) {
+                            if ( $product->active ) {
+                                $product->sold_out = true;
+                                $product->save();
+                                array_push($productsResponseOut, $product);
+                            }
+                        }
+                    }
+                }*/
+
+                $data['products'] = $productsResponse;
+                $data['soldOuts'] = $productsResponseOut;
+            }
+        } catch ( \Illuminate\Database\QueryException $e ) {
+            // There was an error
+            $code = Response::HTTP_UNPROCESSABLE_ENTITY;
+            $data = [];
+            $data['error'] = ErrorResponse::create($code, $e->getMessage());
         }
+        return response()->json($data, $code);
     }
 
 }
