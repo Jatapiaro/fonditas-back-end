@@ -129,6 +129,13 @@ class ProductController extends Controller
               return response()->json(['error' => 'invalid operation'], 406);
             }
 
+            $activeProducts = $restaurant->products;
+            foreach ( $activeProducts as $p ) {
+                $product->active = false;
+                $product->sold_out = false;
+                $product->save();
+            }
+
             $products = request()->input('products');
 
             $productsResponse = array();
@@ -144,7 +151,7 @@ class ProductController extends Controller
                 }
             }
 
-            $data['other_products'] = Product::where('active','=',1)->get();
+
 
             $data['products'] = $productsResponse;
             return response()->json( $data, 200 );
