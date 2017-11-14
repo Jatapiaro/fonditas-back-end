@@ -155,15 +155,15 @@ class ProductController extends Controller
             $productsOutResponse = array();
             foreach ( $soldOuts as $p ) {
                 $product = Product::find($p);
-                if ( !is_null( $product ) ) {
+                /*if ( !is_null( $product ) ) {
                     if ( $product->restaurant_id == $restaurant->id ) {
-                        if ( $product->active ) {
+                        if ( $restaurant->open && $product->active ) {
                             $product->soldOut = true;
                             $product->save();
                             array_push($productsOutResponse, $product);
                         }
                     }
-                }
+                }*/
             }
 
             $data['products'] = $productsResponse;
