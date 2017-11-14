@@ -157,11 +157,11 @@ class ProductController extends Controller
                 $product = Product::find($p);
                 if ( !is_null( $product ) ) {
                     if ( $product->restaurant_id == $restaurant->id ) {
-                        /*if ( $restaurant->open && $product->active ) {
-                            $product->soldOut = true;
+                        if ( $restaurant->open && $product->active ) {
+                            $product->sold_out = true;
                             $product->save();
                             array_push($productsOutResponse, $product);
-                        }*/
+                        }
                     }
                 }
             }
