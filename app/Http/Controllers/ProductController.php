@@ -137,6 +137,7 @@ class ProductController extends Controller
             }
 
             $products = request()->input('products');
+            $soldOuts = request()->input('soldOuts');
 
             $productsResponse = array();
 
@@ -151,9 +152,22 @@ class ProductController extends Controller
                 }
             }
 
-
+            $productsResposeOut = array();
+            foreach ( $soldOuts as $p ) {
+                $product = Product::find($p);
+                if ( !is_null( $product ) ) {
+                    if ( $product->restaurant_id == $restaurant->id ) {
+                        if ( $product->active ) {
+                            $product->sold_out = true;
+                            $product->save();
+                            array_push($productsResponseOut, $product);
+                        }
+                    }
+                }
+            }
 
             $data['products'] = $productsResponse;
+            $data['soldOuts'] = $productsResponseOut;
             return response()->json( $data, 200 );
         }
     }
