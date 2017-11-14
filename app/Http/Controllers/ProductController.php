@@ -137,7 +137,7 @@ class ProductController extends Controller
             }
 
             $products = request()->input('products');
-            $soldOuts = request()->input('soldOuts');
+            //$soldOuts = request()->input('soldOuts');
 
             $productsResponse = array();
 
