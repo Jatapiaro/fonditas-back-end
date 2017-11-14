@@ -144,6 +144,8 @@ class ProductController extends Controller
                 }
             }
 
+            $data['other_products'] = Product::where('active','=',1)->get();
+
             $data['products'] = $productsResponse;
             return response()->json( $data, 200 );
         }
