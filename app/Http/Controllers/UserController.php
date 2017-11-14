@@ -59,10 +59,12 @@ class UserController extends Controller{
             }
             $restaurant->open = !$restaurant->open;
             $restaurant->save();
-            foreach ($restaurant->products as $product) {
-                $product->active = 0;
-                $product->sold_out = 0;
-                $product->save();
+            if ( $restaurant->open ) {
+                foreach ($restaurant->products as $product) {
+                    $product->active = 0;
+                    $product->sold_out = 0;
+                    $product->save();
+                }
             }
             $data['restaurant'] = $user->restaurant;
             return response()->json( $data, 200 );
