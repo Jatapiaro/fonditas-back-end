@@ -118,66 +118,42 @@ class ProductController extends Controller
      */
     public function activeProducts() {
         $data = [];
-        $code = 200;
-        try {
-            $token = JWTAuth::getToken();
-            if ( !$token ) {
-                return response()->json(['error' => 'invalid credentials'], 401);
-            } else {
+        $token = JWTAuth::getToken();
+        if ( !$token ) {
+            return response()->json(['error' => 'invalid credentials'], 401);
+        } else {
 
-                $user = JWTAuth::toUser( $token );
-                $restaurant = $user->restaurant;
-                if ( is_null( $restaurant ) ){
-                  return response()->json(['error' => 'invalid operation'], 406);
-                }
-
-                $activeProducts = $restaurant->products;
-                foreach ( $activeProducts as $p ) {
-                    $p->active = false;
-                    $p->sold_out = false;
-                    $p->save();
-                }
-
-                $products = request()->input('products');
-                //$soldOuts = request()->input('soldOuts');
-
-                $productsResponse = array();
-
-                foreach ( $products as $p ) {
-                    $product = Product::find($p);
-                    if ( !is_null( $product ) ) {
-                        if ( $product->restaurant_id == $restaurant->id ) {
-                            $product->active = true;
-                            $product->save();
-                            array_push($productsResponse, $product);
-                        }
-                    }
-                }
-
-                $productsResposeOut = array();
-                /*foreach ( $soldOuts as $p ) {
-                    $product = Product::find($p);
-                    if ( !is_null( $product ) ) {
-                        if ( $product->restaurant_id == $restaurant->id ) {
-                            if ( $product->active ) {
-                                $product->sold_out = true;
-                                $product->save();
-                                array_push($productsResponseOut, $product);
-                            }
-                        }
-                    }
-                }*/
-
-                $data['products'] = $productsResponse;
-                $data['soldOuts'] = $productsResponseOut;
+            $user = JWTAuth::toUser( $token );
+            $restaurant = $user->restaurant;
+            if ( is_null( $restaurant ) ){
+              return response()->json(['error' => 'invalid operation'], 406);
             }
-        } catch ( \Illuminate\Database\QueryException $e ) {
-            // There was an error
-            $code = Response::HTTP_UNPROCESSABLE_ENTITY;
-            $data = [];
-            $data['error'] = ErrorResponse::create($code, $e->getMessage());
+
+            $activeProducts = $restaurant->products;
+            foreach ( $activeProducts as $p ) {
+                $product->active = false;
+                $product->sold_out = false;
+                $product->save();
+            }
+
+            $products = request()->input('products');
+
+            $productsResponse = array();
+
+            foreach ( $products as $p ) {
+                $product = Product::find($p);
+                if ( !is_null( $product ) ) {
+                    if ( $product->restaurant_id == $restaurant->id ) {
+                        $product->active = true;
+                        $product->save();
+                        array_push($productsResponse, $product);
+                    }
+                }
+            }
+
+            $data['products'] = $productsResponse;
+            return response()->json( $data, 200 );
         }
-        return response()->json($data, $code);
     }
 
 }
