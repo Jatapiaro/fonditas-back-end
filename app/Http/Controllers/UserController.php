@@ -139,7 +139,7 @@ class UserController extends Controller{
                 $restaurants = array();
                 $favourites = $user->favourites()->get();
                 foreach ( $favourites as $favourite ) {
-                    $r = Restaurant::with('products')->find( $favourite->restaurant_id );
+                    $r = Restaurant::with('products', 'user')->find( $favourite->restaurant_id );
                     array_push( $restaurants,  $r );
                 }
                 $data['restaurants'] = $restaurants;
