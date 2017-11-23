@@ -58,7 +58,10 @@ Route::group(['middleware' => ['jwt.refresh']], function(){
     |--------------------------------------------------------------------------
     */
     Route::get('/my-orders', 'UserController@myOrders')->name('user.orders');
+    Route::get('/my-favourites', 'UserController@myFavourites')->name('user.favourites');
     Route::get('/my-restaurant', 'UserController@myRestaurant')->name('user.restaurant');
     Route::put('/my-restaurant-open-close', 'UserController@openCloseRestaurant')->name('user.restaurant.open.close');
+    Route::post('/favourite', 'UserController@addFavourite')->name('favourite.store');
+    Route::delete('/favourite', 'UserController@removeFavourite')->name('favourite.delete');
 
 });

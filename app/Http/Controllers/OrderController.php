@@ -12,6 +12,7 @@ use Illuminate\Http\Response;
 use App\Libraries\ErrorResponse;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use JWTAuth;
+use Illuminate\Database\Eloquent\ModelNotFoundException as ModelNotFoundException;
 
 class OrderController extends Controller
 {

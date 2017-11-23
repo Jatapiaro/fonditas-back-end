@@ -50,4 +50,12 @@ class User extends Authenticatable
         return $this->hasMany('App\Models\Order')->with('restaurant');
     }
 
+    /**
+     * Get the favourites.
+     */
+    public function favourites()
+    {
+        return $this->hasMany('App\Models\Favourite');
+    }
+
 }

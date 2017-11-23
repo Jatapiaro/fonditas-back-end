@@ -9,6 +9,7 @@ use App\User;
 use App\Models\Restaurant;
 use Illuminate\Http\Response;
 use App\Libraries\ErrorResponse;
+use Illuminate\Database\Eloquent\ModelNotFoundException as ModelNotFoundException;
 
 class AuthController extends Controller{
 

@@ -55,4 +55,12 @@ class Restaurant extends Model
         return $this->hasMany('App\Models\Order');
     }
 
+    /**
+     * Get the favourites.
+     */
+    public function favourites()
+    {
+        return $this->hasMany('App\Models\Favourite');
+    }
+
 }
