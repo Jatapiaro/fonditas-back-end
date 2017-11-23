@@ -99,13 +99,13 @@ class UserController extends Controller{
                     $favourite->restaurant_id = $restaurant->id;
                     $favourite->save();
                     $data['favourite'] = $favourite;
-                    $restaurants = array();
-                    $favourites = $user->favourites()->get();
-                    foreach ( $favourites as $favourite ) {
-                        array_push( $restaurants, $favourite->restaurant_id );
-                    }
-                    $data['favourites'] = $restaurants;
                 }
+                $restaurants = array();
+                $favourites = $user->favourites()->get();
+                foreach ( $favourites as $favourite ) {
+                    array_push( $restaurants, $favourite->restaurant_id );
+                }
+                $data['favourites'] = $restaurants;
             }
 
         } catch ( \Illuminate\Database\QueryException $e ) {
