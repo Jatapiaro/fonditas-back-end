@@ -44,7 +44,7 @@ class Restaurant extends Model
      */
     public function products()
     {
-        return $this->hasMany('App\Models\Product');
+        return $this->hasMany('App\Models\Product')->where('deleted', '=', false);
     }
 
     /**
