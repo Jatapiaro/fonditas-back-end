@@ -18,6 +18,7 @@ class Product extends Model
     protected $casts = [
         'active' => 'boolean',
         'sold_out' => 'boolean',
+        'deleted' => 'boolean'
     ];
 
     protected $appends = array('quantity');
